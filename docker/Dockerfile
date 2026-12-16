@@ -1,5 +1,5 @@
 ## Build
-FROM node:lts-alpine3.24 AS ui-builder
+FROM node:lts-alpine3.25 AS ui-builder
 RUN apk add --no-cache make
 
 WORKDIR /app
@@ -7,7 +7,7 @@ COPY . .
 RUN make ui-build
 
 
-FROM golang:1.27.4-alpine3.24 AS go-builder
+FROM golang:1.27.5-alpine3.25 AS go-builder
 RUN apk add --no-cache make
 
 WORKDIR /app
