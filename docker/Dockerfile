@@ -1,5 +1,5 @@
 ## Build
-FROM node:lts-alpine3.24 AS ui-builder
+FROM node:lts-alpine3.25 AS ui-builder
 RUN apk add --no-cache make
 
 WORKDIR /app
@@ -7,7 +7,7 @@ COPY . .
 RUN make ui-build
 
 
-FROM golang:1.27.5-alpine3.24 AS go-builder
+FROM golang:1.27.5-alpine3.25 AS go-builder
 RUN apk add --no-cache make
 
 WORKDIR /app
@@ -15,7 +15,7 @@ COPY . .
 RUN make go-build
 
 ## Put it all together to create somethiung that can run
-FROM alpine:3.24
+FROM alpine:3.25
 
 ENV VPNC_INTERFACE=tun0
 ENV WIREGUARD_INTERFACE=wg0
